@@ -1,0 +1,21 @@
+---
+title: "Representations & Probing"
+subtitle: "Connecting model internals with behavioral patterns and human cognitive representations."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- How can embedding spaces and Representational Similarity Analysis (RSA) compare semantic and visual structure across humans and (M)LLMs?
+- What can linear probes and activation patching reveal — and what can they *not* establish?
+- How do multimodal alignment layers mediate language–vision interactions inside MLLMs?
+
+## Planned Outline
+
+1. Extracting text and multimodal embeddings in Python
+2. Representational Similarity Analysis (RSA) and human similarity judgments
+3. Probing, causal interventions, and interpretability fundamentals
+4. Linking internal representations to behavioral signatures
+
+*This chapter will be populated as representation-level studies are reviewed and reproduced.*

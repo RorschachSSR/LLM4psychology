@@ -1,0 +1,14 @@
+---
+title: "Decision-Making & Judgment"
+subtitle: "Heuristics, probabilistic reasoning, risky choice, and sequential decision tasks."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- How are classic judgment and decision-making paradigms (framing effects, base-rate neglect, risky choice, multi-armed bandits) adapted for LLMs?
+- How do researchers distinguish memorized textbook problems from genuine decision strategies?
+- What computational models (e.g., prospect theory, reinforcement learning, Bayesian decision models) are used to fit and compare human vs. LLM choice data?
+
+*This chapter will be populated as decision-making studies and methodological reviews are studied.*

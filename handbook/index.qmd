@@ -1,0 +1,23 @@
+---
+title: "Study Handbook"
+subtitle: "A structured, evergreen map of concepts, methods, and domain research on LLMs in psychology."
+---
+
+The **Study Handbook** serves as the structural backbone of LLM4Psychology. While blog posts capture focused paper dissections, tutorials, and evolving reflections, durable insights and reusable methodological checklists are distilled back into these chapters.
+
+## Curriculum Overview
+
+### 1. [Foundations](foundations/index.qmd)
+Clarifies what it means to use an LLM as a research tool, an experimental subject, or a computational cognitive model — and maps the core threats to validity that recur across the literature.
+
+### 2. [Methods & Tooling](methods/index.qmd)
+Practical, code-backed guides to using LLMs in psychological workflows: structured annotation and coding, behavioral evaluation, psychometrics and cognitive benchmarks, representation analysis and probing, AI agents and simulation, and reproducible statistical pipelines.
+
+### 3. [Research Domains](domains/index.qmd)
+Domain-level syntheses tracking how LLM methods are applied across psychological subfields, starting with **Language & Vision**, **Decision-Making**, **Social Cognition**, and **Planning & Gaming** — and expanding as new areas enter the study plan.
+
+## Module Status Legend
+
+- <span class="status-badge status-planned">Planned</span> — Outlined in the curriculum; awaiting initial synthesis.
+- <span class="status-badge status-progress">In Progress</span> — Actively being studied and drafted.
+- <span class="status-badge status-published">Published</span> — Core synthesis complete and periodically updated.

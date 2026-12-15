@@ -1,0 +1,5 @@
+# Structured study annotations for the LLM4Psychology living literature database.
+# Each entry's `id` must match an exact BibTeX citation key in
+# bibliography/references.bib or bibliography/inbox.bib.
+# Validate with: uv run python scripts/validate_literature.py
+papers: []

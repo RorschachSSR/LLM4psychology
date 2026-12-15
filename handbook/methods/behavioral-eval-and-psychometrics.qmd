@@ -1,0 +1,22 @@
+---
+title: "Behavioral Evaluation, Psychometrics & Cognitive Benchmarks"
+subtitle: "Measuring LLM behavior with psychological rigor."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- How do we move beyond single-number accuracy on static benchmarks toward psychologically informative behavioral profiling?
+- When should we measure token log-probabilities (logprobs) versus sampled responses across multiple runs?
+- How can psychometric tools (classical test theory, item response theory, test-retest reliability, factorial invariance) evaluate LLM behavior?
+- How do we adapt human psychophysics and reaction/choice paradigms for LLMs and MLLMs?
+
+## Planned Outline
+
+1. Adapting classic experimental paradigms without losing construct validity
+2. Sampling distributions, temperature, and log-probability extraction
+3. Psychometrics for AI: reliability, IRT, and latent-trait modeling
+4. Designing and critiquing cognitive benchmarks
+
+*This chapter will be populated as evaluation studies and tutorials accumulate.*

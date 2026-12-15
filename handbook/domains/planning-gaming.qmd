@@ -1,0 +1,14 @@
+---
+title: "Planning, Problem Solving & Gaming"
+subtitle: "Multi-step planning, symbolic/causal problem solving, and strategic game environments."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- What differentiates genuine planning and world modeling from reactive pattern matching in LLMs?
+- How are game-theoretic paradigms (e.g., iterated Prisoner's Dilemma, negotiation, coordination games) and interactive worlds used to study strategic cognition?
+- How can Python-based game and planning harnesses support controlled experiments across models and human baselines?
+
+*This chapter will be populated as planning and gaming paradigms are studied.*

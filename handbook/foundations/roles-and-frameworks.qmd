@@ -1,0 +1,20 @@
+---
+title: "Roles & Conceptual Frameworks"
+subtitle: "LLMs as tools, experimental subjects, and computational cognitive models."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- What distinguishes using an LLM as a **research instrument** (e.g., text annotation, stimulus creation, synthetic piloting) from studying it as an **experimental subject** or **cognitive model**?
+- What evidential standards apply to each role?
+- How do human–model comparisons inform psychological theory without conflating engineering performance with human cognition?
+
+## Planned Outline
+
+1. The three roles: Tool, Subject, and Cognitive Model
+2. Levels of analysis (computational, algorithmic, implementational) in human–LLM comparisons
+3. Decision guide: matching research questions to appropriate LLM workflows
+
+*This chapter will be populated as foundational readings and blog dissections are completed.*

@@ -1,0 +1,16 @@
+---
+title: "Methods & Tooling"
+subtitle: "Practical Python workflows for using, probing, and evaluating LLMs in psychology research."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+This section focuses on concrete, transferable research methods — from prompt engineering and structured data annotation to cognitive psychometrics, representation analysis, agent-based simulation, and statistical reporting.
+
+## Chapters
+
+1. **[Prompting & Structured Coding](prompting-and-coding.qmd)** — Stimulus generation, structured text/image annotation, schema validation, and inter-rater reliability (IRR).
+2. **[Behavioral Evaluation, Psychometrics & Cognitive Benchmarks](behavioral-eval-and-psychometrics.qmd)** — Adapting psychological paradigms, psychophysics, psychometric testing (IRT, reliability, factor structure), logprobs vs. sampling, and benchmark design.
+3. **[Representations & Probing](representations-and-probing.qmd)** — Embeddings, representational similarity analysis (RSA), linear probing, and mechanistic interpretability basics.
+4. **[AI Agents & Simulation](agents-and-simulation.qmd)** — Multi-turn interactive protocols, persona/population simulation, multi-agent social/game environments, and their validity limits.
+5. **[Statistics & Reproducibility](stats-and-reproducibility.qmd)** — Experimental design, variance estimation across prompts/seeds, Python (`uv`) pipelines, occasional R mixed-effects modeling, and Quarto caching (`freeze`).

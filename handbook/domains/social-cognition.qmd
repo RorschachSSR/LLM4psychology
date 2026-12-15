@@ -1,0 +1,14 @@
+---
+title: "Social Cognition & Interaction"
+subtitle: "Theory of Mind, social reasoning, persuasion, norms, and human–AI interaction."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- How can Theory of Mind (ToM) and pragmatic reasoning be evaluated without falling prey to surface shortcuts or prompt leakage?
+- Where do LLMs excel or fail when simulating social interactions, cultural variation, and group norms?
+- How are LLMs used as research tools for coding naturalistic social interactions, clinical/counseling transcripts, and communication data?
+
+*This chapter will be populated as social cognition studies and experiments are reviewed.*

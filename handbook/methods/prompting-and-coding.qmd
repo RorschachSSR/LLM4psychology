@@ -1,0 +1,21 @@
+---
+title: "Prompting & Structured Coding"
+subtitle: "Using LLMs reliably for stimulus generation, qualitative coding, and annotation."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- How can structured outputs (JSON schemas / Pydantic) make psychological text and multimodal coding reliable and auditable?
+- How should LLM annotations be validated against human coders (e.g., Cohen's kappa, Krippendorff's alpha, calibration error)?
+- What prompt design practices reduce variance and instruction drift in stimulus generation?
+
+## Planned Outline
+
+1. Structured output pipelines in Python
+2. Prompting patterns for psychological coding and classification
+3. Human-in-the-loop validation and inter-rater reliability (IRR)
+4. Controlled stimulus generation for behavioral experiments
+
+*This chapter will be populated alongside hands-on Python tutorials.*

@@ -1,0 +1,20 @@
+---
+title: "Resources"
+subtitle: "Curated tools, benchmarks, datasets, and learning materials for LLM research in psychology."
+---
+
+This page collects high-signal, actively maintained resources across Python tooling, psychological benchmarks, datasets, and reading lists. Entries are added only after inspection or direct use.
+
+## Python Tooling & Evaluation Frameworks
+
+*Curated entries will be added as we adopt and test tools in `labs/` and tutorials.*
+
+## Benchmarks & Datasets
+
+- **Language & Vision / MLLMs** — *To be populated*
+- **Cognitive Psychology & Decision-Making** — *To be populated*
+- **Social Cognition & Multi-Agent Environments** — *To be populated*
+
+## Open Courses & Reading Lists
+
+*To be populated alongside the initial seed literature set.*

@@ -1,0 +1,14 @@
+---
+title: "Blog"
+subtitle: "Paper dissections, methodological tutorials, and research notes on LLMs in psychology."
+toc: false
+---
+
+<!-- AUTO-SYNCED by scripts/build_literature.py when blog posts are added. -->
+
+Posts are written in English as learning progresses — ranging from paper dissections and methodological critiques to reproducible Python (`.qmd`) tutorials. Thematic series will emerge organically as the archive grows.
+
+::: {.callout-note}
+## First Post Coming Soon
+The initial study plan and first article are being prepared. As soon as a post bundle (`blog/YYYY-MM-DD-<slug>/index.qmd`) is added, this page will automatically switch to a searchable, category-filterable Quarto blog listing.
+:::

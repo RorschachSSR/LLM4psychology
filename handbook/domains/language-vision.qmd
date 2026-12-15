@@ -1,0 +1,17 @@
+---
+title: "Language & Vision"
+subtitle: "Semantic influences on visual processing in humans and Multimodal Large Language Models."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+This track is a deep specialty area within LLM4Psychology, focusing on how language and semantic knowledge shape visual processing across humans and Multimodal Large Language Models (MLLMs).
+
+## Core Themes
+
+- **Visual Perception** — Contextual and semantic modulation, categorical perception, visual illusions, crowding, and scene understanding.
+- **Visual Working Memory (VWM)** — Verbal recoding, semantic compression, feature binding, capacity limits, and interference.
+- **Visual Reasoning** — Compositional, relational, spatial, and abstract reasoning; visual vs. verbal solution strategies.
+- **Human–MLLM Comparative Methodology** — Adapting psychophysics and controlled visual paradigms to separate genuine visual processing from language priors.
+
+*This chapter will be populated as seed papers, critiques, and mini-experiments are added.*

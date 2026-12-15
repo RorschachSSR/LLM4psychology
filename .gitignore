@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & caches
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Quarto build artifacts (keep _freeze/ tracked for reproducible rendering)
+/_site/
+/.quarto/
+*.quarto_ipynb
+
+# R artifacts (only when occasional R modeling scripts are used)
+.Rhistory
+.RData
+.Ruserdata
+
+# Secrets & local environment overrides
+.env
+.env.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

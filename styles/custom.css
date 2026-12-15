@@ -1,0 +1,55 @@
+/* Minimalist academic typography and clean layout refinements */
+
+body {
+  line-height: 1.72;
+  font-size: 1.02rem;
+}
+
+main.content {
+  max-width: 860px;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+blockquote {
+  border-left: 3px solid var(--bs-link-color);
+  padding-left: 1rem;
+  color: var(--bs-secondary-color);
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--bs-border-color);
+  vertical-align: middle;
+}
+
+.status-planned {
+  color: var(--bs-secondary-color);
+}
+
+.status-progress {
+  color: #b45309;
+  border-color: #f59e0b;
+}
+
+.status-published {
+  color: #15803d;
+  border-color: #22c55e;
+}
+
+table {
+  font-size: 0.94rem;
+}

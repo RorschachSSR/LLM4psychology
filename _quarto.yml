@@ -1,0 +1,99 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render:
+    - uv run python scripts/build_literature.py
+  render:
+    - "*.qmd"
+    - "handbook/**/*.qmd"
+    - "blog/**/*.qmd"
+    - "literature/**/*.qmd"
+    - "resources/**/*.qmd"
+    - "!drafts/"
+    - "!labs/"
+    - "!scripts/"
+    - "!tests/"
+    - "!bibliography/"
+
+website:
+  title: "LLM4Psychology"
+  description: "A study handbook, blog, and living literature database for using LLMs in psychology research, with a special focus on language and vision."
+  site-url: "https://rorschachssr.github.io/LLM4psychology/"
+  repo-url: "https://github.com/RorschachSSR/LLM4psychology"
+  repo-actions: [source, issue]
+  page-navigation: true
+  bread-crumbs: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    pinned: true
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Handbook"
+        href: handbook/index.qmd
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "Literature"
+        href: literature/index.qmd
+      - text: "Resources"
+        href: resources/index.qmd
+    right:
+      - icon: github
+        href: https://github.com/RorschachSSR/LLM4psychology
+        aria-label: GitHub repository
+  sidebar:
+    - id: handbook
+      title: "Study Handbook"
+      style: "docked"
+      collapse-level: 2
+      contents:
+        - handbook/index.qmd
+        - section: "1. Foundations"
+          contents:
+            - handbook/foundations/index.qmd
+            - handbook/foundations/roles-and-frameworks.qmd
+            - handbook/foundations/validity-and-pitfalls.qmd
+        - section: "2. Methods & Tooling"
+          contents:
+            - handbook/methods/index.qmd
+            - handbook/methods/prompting-and-coding.qmd
+            - handbook/methods/behavioral-eval-and-psychometrics.qmd
+            - handbook/methods/representations-and-probing.qmd
+            - handbook/methods/agents-and-simulation.qmd
+            - handbook/methods/stats-and-reproducibility.qmd
+        - section: "3. Research Domains"
+          contents:
+            - handbook/domains/index.qmd
+            - handbook/domains/language-vision.qmd
+            - handbook/domains/decision-making.qmd
+            - handbook/domains/social-cognition.qmd
+            - handbook/domains/planning-gaming.qmd
+  page-footer:
+    left: "Maintained by Zer0W1nd(Lin-Feng Jiang)"
+    right: "Built with Quarto · MIT License"
+
+bibliography:
+  - bibliography/references.bib
+  - bibliography/inbox.bib
+
+execute:
+  freeze: auto
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [darkly, styles/dark.scss]
+    css: styles/custom.css
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    smooth-scroll: true
+    citations-hover: true
+    footnotes-hover: true

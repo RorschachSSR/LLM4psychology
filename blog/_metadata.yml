@@ -1,0 +1,5 @@
+# Blog post defaults inherited by all posts under blog/
+author: "Zer0W1nd(Lin-Feng Jiang)"
+title-block-banner: false
+freeze: auto
+citation: true

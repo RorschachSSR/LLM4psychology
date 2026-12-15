@@ -1,0 +1,21 @@
+---
+title: "AI Agents & Simulation"
+subtitle: "LLM-based agents, synthetic participants, and interactive experimental environments."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- Where do LLM-based participant simulations genuinely help (e.g., piloting, hypothesis stress-testing, formalizing verbal theories), and where do they fail (e.g., variance collapse, demographic stereotyping)?
+- How do we design reproducible multi-turn and multi-agent environments in Python?
+- How should agent behavior be evaluated in social, strategic, and dynamic tasks?
+
+## Planned Outline
+
+1. Synthetic participants vs. computational process models
+2. Building reproducible single- and multi-agent experimental loops
+3. Evaluating distributional fidelity, diversity, and alignment with human data
+4. Ethical and methodological guardrails for simulated subjects
+
+*This chapter will be populated as agent and simulation literature is studied.*

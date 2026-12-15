@@ -1,0 +1,22 @@
+---
+title: "Validity & Methodological Pitfalls"
+subtitle: "Core threats to inference when using or evaluating LLMs in psychology."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- How do prompt wording, formatting, and option ordering distort behavioral measurements?
+- How should researchers account for training-data contamination on classic cognitive tasks?
+- What does sampling temperature actually control, and why is a single greedy decode rarely enough?
+- When does human-like output reflect genuine generalization versus surface-level memorization or heuristics?
+
+## Planned Outline
+
+1. Construct validity and operationalization in LLM studies
+2. Prompt sensitivity, order effects, and response biases
+3. Contamination, benchmark leakage, and novel-stimulus design
+4. Model drift, closed-weight reproducibility, and reporting standards
+
+*This chapter will be populated as methodological critiques and experiments accumulate.*

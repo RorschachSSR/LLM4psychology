@@ -1,0 +1,51 @@
+---
+title: "LLM4Psychology"
+subtitle: "Learning to use Large Language Models rigorously in psychology research — as tools, subjects, and cognitive models."
+toc: false
+---
+
+Welcome to **LLM4Psychology**, an open study handbook, blog, and living literature database maintained by **Zer0W1nd(Lin-Feng Jiang)**.
+
+Large Language Models (LLMs) and Multimodal LLMs (MLLMs) are rapidly transforming psychological science — both as **methodological tools** (for stimulus generation, coding, simulation, and analysis) and as **objects of scientific study** (for behavioral evaluation, psychometrics, and comparative cognitive modeling). This project documents an ongoing, structured effort to master these methods across psychology, with a dedicated spotlight on **language and vision** (perception, visual working memory, and visual reasoning).
+
+## How This Site Is Organized
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+### [Study Handbook](handbook/index.qmd)
+An evergreen, sidebar-organized curriculum covering **Foundations**, **Methods & Tooling**, and **Research Domains**. Distilled insights from papers and experiments accumulate here over time.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### [Blog](blog/index.qmd)
+Essays, paper dissections, methodological critiques, and executable Python tutorials written as study progresses.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### [Literature DB](literature/index.qmd)
+A living, searchable database of papers annotated by LLM role, research domain, paradigm, and transferable methodological lessons.
+:::
+
+:::
+
+## Study Roadmap
+
+| Track | Module | Status |
+|---|---|---|
+| **Foundations** | [Roles & Conceptual Frameworks](handbook/foundations/roles-and-frameworks.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Foundations** | [Validity & Methodological Pitfalls](handbook/foundations/validity-and-pitfalls.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Methods & Tooling** | [Prompting & Structured Coding](handbook/methods/prompting-and-coding.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Methods & Tooling** | [Behavioral Evaluation, Psychometrics & Cognitive Benchmarks](handbook/methods/behavioral-eval-and-psychometrics.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Methods & Tooling** | [Representations & Probing](handbook/methods/representations-and-probing.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Methods & Tooling** | [AI Agents & Simulation](handbook/methods/agents-and-simulation.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Methods & Tooling** | [Statistics & Reproducibility](handbook/methods/stats-and-reproducibility.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Domains** | [Language & Vision](handbook/domains/language-vision.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Domains** | [Decision-Making & Judgment](handbook/domains/decision-making.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Domains** | [Social Cognition & Interaction](handbook/domains/social-cognition.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Domains** | [Planning, Problem Solving & Gaming](handbook/domains/planning-gaming.qmd) | <span class="status-badge status-planned">Planned</span> |
+
+## Resources & Reproducibility
+
+- Browse curated datasets, benchmarks, and toolkits in [Resources](resources/index.qmd).
+- Standalone Python (`uv`) experiments and notebooks live in the repository's [`labs/`](https://github.com/RorschachSSR/LLM4psychology/tree/main/labs) directory.

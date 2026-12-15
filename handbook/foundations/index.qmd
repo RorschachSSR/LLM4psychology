@@ -1,0 +1,13 @@
+---
+title: "Foundations"
+subtitle: "Conceptual frameworks, epistemological boundaries, and methodological validity."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+This section establishes the shared conceptual vocabulary for the entire project before diving into specific tools and domains.
+
+## Chapters
+
+1. **[Roles & Conceptual Frameworks](roles-and-frameworks.qmd)** — Distinguishing LLMs as *research tools*, *behavioral subjects*, and *cognitive models*, and understanding what scientific claims each role supports.
+2. **[Validity & Methodological Pitfalls](validity-and-pitfalls.qmd)** — Construct validity, prompt sensitivity, stochasticity, training-data contamination, anthropomorphism, and the gap between behavioral resemblance and shared cognitive mechanisms.

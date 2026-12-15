@@ -1,0 +1,21 @@
+---
+title: "Statistics & Reproducibility"
+subtitle: "Statistical inference, variance control, and reproducible Python (and occasional R) workflows."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+## Core Questions
+
+- What is the right unit of analysis when evaluating LLMs across items, prompt paraphrases, and random seeds?
+- How do we account for item-level and prompt-level random effects (e.g., mixed-effects models)?
+- How do we archive model versions, prompts, raw responses, and cached executions (`freeze: auto`) for full reproducibility?
+
+## Planned Outline
+
+1. Experimental design and power considerations for LLM behavioral studies
+2. Hierarchical / mixed-effects modeling (Python workflows and targeted R handoffs via `lme4`/`brms`)
+3. Logging, versioning, and caching API-based experiments
+4. Reporting checklists for LLM psychology papers
+
+*This chapter will be populated alongside empirical mini-labs.*

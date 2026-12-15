@@ -1,0 +1,15 @@
+---
+title: "Research Domains"
+subtitle: "Applying LLM tools, behavioral paradigms, and cognitive modeling across psychological subfields."
+---
+
+<span class="status-badge status-planned">Planned</span>
+
+This section tracks how LLM methods play out across distinct research domains in psychology. Each domain serves as a first-class area for learning how researchers design tasks, validate models, and draw scientific conclusions. Domains can be expanded, split, or reorganized as study priorities evolve.
+
+## Active Domain Tracks
+
+1. **[Language & Vision](language-vision.qmd)** — Perception, visual working memory (VWM), visual reasoning, and comparative human–MLLM studies on semantic influences in visual processing.
+2. **[Decision-Making & Judgment](decision-making.qmd)** — Heuristics, biases, risky choice, reinforcement learning, and bandit paradigms.
+3. **[Social Cognition & Interaction](social-cognition.qmd)** — Theory of Mind (ToM), social norms, persuasion, group dynamics, and multi-agent social behavior.
+4. **[Planning, Problem Solving & Gaming](planning-gaming.qmd)** — Multi-step planning, spatial/symbolic reasoning, strategic games, and interactive environments.
