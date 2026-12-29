@@ -6,6 +6,7 @@ import datetime as dt
 import sys
 from collections import Counter
 from pathlib import Path
+from textwrap import indent
 from typing import Any
 
 import yaml
@@ -169,13 +170,20 @@ No papers have been added yet. Once entries are added to `bibliography/reference
 
     details_md = "\n\n".join(detail_blocks)
 
+    # Embed generated records directly: Quarto's listing glob resolver excludes
+    # underscore-prefixed directories, including the exported _generated/ data.
+    listing_contents = indent(
+        yaml.safe_dump({"contents": items}, sort_keys=False, allow_unicode=True).rstrip(),
+        "  ",
+    )
+
     return f"""---
 title: "Literature Database"
 subtitle: "A living, structured index of papers on LLMs in psychology research."
 page-layout: full
 listing:
   id: literature-table
-  contents: _generated/papers_listing.yaml
+{listing_contents}
   type: table
   sort: "year desc"
   sort-ui: [year, title, author, status]
