@@ -1,1 +1,111 @@
-[]
+- title: Large Language Models Develop Belief State Geometry In-Context
+  author: Balcells et al.
+  year: 2026
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  domains: Decision-Making, General / Cross-Domain
+  roles: Subject, Cognitive Model, Methodology
+  status: Blogged
+  citekey: balcells2026belief
+  added: '2026-12-15'
+  takeaway: Beliefs are linearly decodable from pretrained LLM activations on selected
+    HMM sequences. Targeted belief-related activation edits shift downstream log-NTP
+    readouts and output predictions in effective layers, with variation across models.
+  method_lesson: Pair predictive baselines with probe controls, alternative data splits,
+    and activation interventions. Keep ground-truth-supervised lenses distinct from
+    lenses trained on the model's own outputs.
+  categories:
+  - Cognitive Model
+  - Decision-Making
+  - General / Cross-Domain
+  - Methodology
+  - 'Status: Blogged'
+  - Subject
+  path: https://arxiv.org/abs/2609.17376
+- title: Recovering Event Probabilities from Large Language Model Embeddings via Axiomatic
+    Constraints
+  author: Zhu et al.
+  year: 2025
+  venue: arXiv preprint (2505.07883)
+  domains: Decision-Making, General / Cross-Domain
+  roles: Cognitive Model, Methodology
+  status: Blogged
+  citekey: zhu2025recovering
+  added: '2026-12-15'
+  takeaway: A complement-constrained embedding readout improves Gemma test-set coherence
+    (mean incoherence 0.1366 to 0.0383) without numerical probability labels. Test
+    MSE does not significantly improve over separately elicited verbal judgments.
+  method_lesson: Distinguish structure available to a trained readout from computation
+    performed by the original LLM; document paired-event constraints as part of the
+    learning setup.
+  categories:
+  - Cognitive Model
+  - Decision-Making
+  - General / Cross-Domain
+  - Methodology
+  - 'Status: Blogged'
+  path: https://arxiv.org/abs/2505.07883
+- title: Transformers Represent Belief State Geometry in their Residual Stream
+  author: Shai et al.
+  year: 2024
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  domains: Decision-Making, General / Cross-Domain
+  roles: Cognitive Model, Methodology
+  status: Blogged
+  citekey: shai2024transformers
+  added: '2026-12-15'
+  takeaway: Linear probes recover HMM belief-state geometry from small Transformers
+    trained on next-token prediction. In RRXOR, concatenating activations across layers
+    improves recovery of distinctions that immediate next-token probabilities alone
+    do not explain.
+  method_lesson: Use known generative processes to define probe targets, and combine
+    held-out evaluation, shuffled labels, and next-token degeneracies to test specific
+    alternative explanations.
+  categories:
+  - Cognitive Model
+  - Decision-Making
+  - General / Cross-Domain
+  - Methodology
+  - 'Status: Blogged'
+  path: https://arxiv.org/abs/2405.15943
+- title: Is In-Context Learning in Large Language Models Bayesian? A Martingale Perspective
+  author: Falck et al.
+  year: 2024
+  venue: Proceedings of the 41st International Conference on Machine Learning (ICML)
+  domains: Decision-Making, General / Cross-Domain
+  roles: Subject, Methodology
+  status: To Read
+  citekey: falck2024martingale
+  added: '2026-12-15'
+  takeaway: Derives martingale diagnostics for Bayesian prediction under exchangeable
+    data and reports violations in the tested LLMs on synthetic in-context learning
+    tasks.
+  method_lesson: Provides black-box normative diagnostics (autoregressive self-rollout
+    drift and uncertainty scaling) that falsify strict Bayesian claims without needing
+    access to an unknown prior.
+  categories:
+  - Decision-Making
+  - General / Cross-Domain
+  - Methodology
+  - 'Status: To Read'
+  - Subject
+  path: https://proceedings.mlr.press/v235/falck24a.html
+- title: Incoherent Probability Judgments in Large Language Models
+  author: Zhu & Griffiths
+  year: 2024
+  venue: Proceedings of the Annual Meeting of the Cognitive Science Society (CogSci)
+  domains: Decision-Making
+  roles: Subject, Cognitive Model
+  status: Blogged
+  citekey: zhu2024incoherent
+  added: '2026-12-15'
+  takeaway: The tested LLMs show structured probability-identity deviations and inverted-U
+    mean–variance relationships resembling patterns reported in human judgments. These
+    behavioral signatures are compatible with multiple computational accounts.
+  method_lesson: Use coherence identities and repeated elicitation to characterize
+    systematic judgment patterns, then test competing mechanisms separately.
+  categories:
+  - Cognitive Model
+  - Decision-Making
+  - 'Status: Blogged'
+  - Subject
+  path: https://arxiv.org/abs/2401.16646

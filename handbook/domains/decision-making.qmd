@@ -3,7 +3,19 @@ title: "Decision-Making & Judgment"
 subtitle: "Heuristics, probabilistic reasoning, risky choice, and sequential decision tasks."
 ---
 
-<span class="status-badge status-planned">Planned</span>
+<span class="status-badge status-progress">In Progress</span>
+
+## Probability judgments and belief-state tracking
+
+Probability research in LLMs benefits from distinguishing three evaluative targets:
+
+- **Coherence:** Whether probabilities assigned to related events satisfy identities such as $P(A)+P(\neg A)=1$. Repeated elicitation additionally measures response variability [@zhu2024incoherent].
+- **Accuracy:** Whether estimates agree with known event probabilities. Dice tasks make this comparison possible; improved coherence need not improve held-out estimation accuracy [@zhu2025recovering].
+- **State tracking:** Whether a model's activations reflect a posterior distribution over the hidden states generating a sequence. Controlled HMMs provide a calculable target for this question [@shai2024transformers; @balcells2026belief].
+
+A reported number, a probability decoded by an external readout, and a posterior used to predict a sequence are different measurements. A study should specify which it targets before comparing models or interpreting similarities to human behavior. Recovered representations can motivate mechanistic hypotheses; intervention and generalization tests determine how far those hypotheses are supported.
+
+**Focused reading:** [Probabilistic Representations in LLMs](../../blog/2026-12-29-probabilistic-representations-in-llms/index.qmd). For transferable analysis principles, see [Representations & Probing](../methods/representations-and-probing.qmd).
 
 ## Core Questions
 
@@ -11,4 +23,4 @@ subtitle: "Heuristics, probabilistic reasoning, risky choice, and sequential dec
 - How do researchers distinguish memorized textbook problems from genuine decision strategies?
 - What computational models (e.g., prospect theory, reinforcement learning, Bayesian decision models) are used to fit and compare human vs. LLM choice data?
 
-*This chapter will be populated as decision-making studies and methodological reviews are studied.*
+The current synthesis focuses on probability judgments and sequential belief tracking. Risk preferences, choice-model fitting, and strategic decision tasks remain directions for subsequent study cycles.

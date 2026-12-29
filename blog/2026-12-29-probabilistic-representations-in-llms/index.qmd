@@ -1,0 +1,242 @@
+---
+title: "Probabilistic Representations in LLMs: From Verbal Judgments and Latent Readouts to Residual-Stream Geometry"
+subtitle: "Four studies on probability reports, internal readouts, and belief-state representations."
+author: "Zer0W1nd(Lin-Feng Jiang)"
+date: "2026-12-29"
+categories: [decision-making, representations, probing, bayesian-cognition]
+description: "An analytical reading note on what behavioral tests, constrained readouts, linear probes, and activation interventions reveal about probabilistic representations in language models."
+toc: true
+---
+
+A language model can report probabilities that violate elementary probability rules. Does that reveal a limitation in its internal representation, in the process that produces the numerical response, or in both? The distinction matters when language models become objects of cognitive research: an observed response is an outcome of computation, while an explanation concerns how that computation is organized.
+
+Four studies approach this question through two complementary research programs. The first examines probability judgments about verbally described events, then trains a constrained readout on model embeddings. The second uses synthetic hidden Markov models (HMMs), whose optimal predictive beliefs can be calculated, to investigate internal representations in small Transformers and pretrained LLMs [@zhu2024incoherent; @zhu2025recovering; @shai2024transformers; @balcells2026belief].
+
+Together, they support a focused question: **What additional evidence about probabilistic computation becomes available when analysis moves from reported probabilities to internal states?** Their different tasks make the comparison informative. Event-probability estimation concerns quantities such as the chance of a dice sum; HMM filtering concerns uncertainty about the hidden state generating a sequence. Each provides a different reference against which to evaluate a model.
+
+## 1. Behavioral signatures and competing explanations
+
+### Coherence as a measurable target
+
+Probability estimates can be evaluated for both *accuracy* and *coherence*. Accuracy concerns agreement with a reference probability or outcome. Coherence concerns consistency among probabilities assigned to logically related events. A person can consistently assign 0.6 to heads and 0.4 to tails while being inaccurate about a fair coin.
+
+@zhu2024incoherent applied coherence tests to GPT-3.5, GPT-4, and two LLaMA-2 models. The task contained 24 pairs of weather and political events. Separate prompts elicited numerical estimates for constituent events, conjunctions, and disjunctions. The researchers combined these estimates into eight identities that equal zero for coherent probabilities. One example is
+
+$$
+Z_3 = \widehat P(A) + \widehat P(B\cap\neg A) - \widehat P(A\cup B).
+$$
+
+The reported judgments showed a structured pattern: identities with balanced positive and negative coefficients were near zero on average; those with an excess positive coefficient were positive; and those with two excess positive coefficients tended to show larger deviations. The pattern persisted at temperature zero. Repeated judgments also showed an inverted-U mean–variance relationship: estimates near the middle of the probability range varied more than those near its ends.
+
+These observations resemble patterns previously reported in human judgments. They identify regularities that a computational account should explain, while leaving its underlying mechanism open.
+
+### Two routes to similar behavior
+
+The paper discusses two human probability-judgment models: Probability Theory plus Noise (PT+N) and the Bayesian Sampler. A simplified independent-sample formulation makes their relationship explicit. Let $\theta$ denote a coherent latent event probability, which need not equal the true environmental probability, and let $N>0$ denote the number of internal samples per judgment.
+
+In PT+N, symmetric classification noise flips each sampled event indicator with probability $0\leq d<1/2$. In the Bayesian Sampler, an event count $x\sim\operatorname{Binomial}(N,\theta)$ is combined with a symmetric $\operatorname{Beta}(\beta,\beta)$ prior, with $\beta>0$. The reported posterior mean is $(x+\beta)/(N+2\beta)$.
+
+Writing $\mu=\mathbb E[\widehat P]$ and $c=\beta/(N+2\beta)$:
+
+| Quantity | PT+N: symmetric sample noise | Bayesian Sampler: finite samples and prior |
+|---|---|---|
+| Effective judgment mechanism | $y/N$, with $y\sim\operatorname{Binomial}(N,(1-2d)\theta+d)$ | $(x+\beta)/(N+2\beta)$ |
+| Expected judgment $\mu$ | $(1-2d)\theta+d$ | $(1-2c)\theta+c$ |
+| Expected $Z_3$, with shared parameters across judgments | $d$ | $c$ |
+| Variance across repeated judgments | $\mu(1-\mu)/N$ | $[\mu(1-\mu)-c(1-c)]/N$ |
+
+Setting $d=c$ makes the expected judgments identical. The additive offset cancels in balanced identities and accumulates in unbalanced ones, producing the approximate $0:1:2$ pattern. Both formulations also produce inverted-U variance curves, although their quantitative predictions differ.
+
+The authors explicitly acknowledge that the reported responses do not qualitatively distinguish the two accounts. Their Bayesian interpretation additionally draws on assumptions connecting autoregressive prediction to latent-variable inference. The repeated-query variance estimates, based on five repetitions at temperature one, are themselves imprecise. Behavioral resemblance therefore motivates a representational question: what probability-related information can be read from the model before a numerical answer is generated?
+
+## 2. Recovering probabilities through a constrained readout
+
+@zhu2025recovering moved to dice events with calculable true probabilities. This allows coherence and accuracy to be evaluated separately. Their training set contained 1,728 event–complement pairs; the test set contained 480 pairs from held-out dice configurations, including new roll counts or numbers of sides.
+
+The main experiment used Gemma-2-9b-instruct, with an additional Llama-3.1-8b-instruct experiment. For each prompt, the researchers extracted the final-layer hidden representation at the last input-token position, before vocabulary logits were computed. The two vectors $e_A$ and $e_{\neg A}$ came from separate prompts about complementary events. Here, $e_{\neg A}$ denotes the complement prompt's embedding, rather than the numerical negation of $e_A$.
+
+### What the VAE is taught
+
+A ten-dimensional variational autoencoder (VAE) learned from these paired embeddings without receiving either the true probabilities or the model's verbal judgments as training labels. Two objectives were interleaved:
+
+1. **Reconstruct the original embedding.** Encode $e_A$ into a latent vector $z$, then decode it back toward $e_A$, with a KL penalty toward a standard Gaussian prior.
+2. **Predict the complementary embedding.** Reverse the sign of a designated latent coordinate and use the same decoder to reconstruct $e_{\neg A}$. This objective also regularizes the encoder against its reconstruction-stage distribution.
+
+The imposed transformation is
+
+$$
+T(z)=(-z_1,z_2,\ldots,z_{10}).
+$$
+
+Its motivation comes from log odds:
+
+$$
+\operatorname{logit}(1-p)=-\operatorname{logit}(p),
+\qquad
+\sigma(-u)=1-\sigma(u).
+$$
+
+Here, $\sigma(u)=1/(1+e^{-u})$ is the logistic sigmoid. Training encourages complement-related variation to be captured by $z_1$, which is subsequently mapped to a probability. The method is unsupervised with respect to numerical probability labels, but it uses the known pairing of complementary events and an explicitly chosen symmetry. Both are substantive sources of structure.
+
+The experiment sets the VAE's KL weight to $\beta=5$ and uses a temperature of 5 for probability conversion. These parameters regulate different operations; the paper reports their shared value without deriving a necessary equality. More generally, complement symmetry motivates an antisymmetric coordinate, but does not by itself establish that its magnitude is calibrated log odds.
+
+### What improves, and what remains unresolved
+
+On the held-out Gemma test set, mean incoherence,
+
+$$
+\left|\widehat P(A)+\widehat P(\neg A)-1\right|,
+$$
+
+decreased from 0.1366 for verbal judgments to 0.0383 for recovered probabilities. Removing the complement-prediction objective substantially worsened coherence. However, recovered probabilities did not improve test mean squared error: the reported MSEs were 0.1014 for the readout and 0.0927 for verbal judgments, with no statistically significant difference in the authors' comparison.
+
+The strong correlation between the two readouts, $r=0.90$, establishes correspondence across events. It does not locate the source of their errors or demonstrate a fixed accuracy limit in the original embeddings. Those embeddings are processed by an additional learned model, whose constraints can themselves improve coherence.
+
+Two comparisons help interpret the result. Simple pairwise normalization also improves coherence. Jointly prompting both complementary events while permitting reasoning yields better reported accuracy than separately elicited judgments, although that comparison changes both context and response procedure. Meanwhile, a supervised linear probe fits training probabilities closely but generalizes poorly to the held-out configurations. This demonstrates the importance of evaluating the readout, rather than treating training fit as evidence of a stable representation.
+
+The study establishes a useful possibility: embedding-based readouts can produce more coherent probabilities. Testing whether the original LLM uses the recovered coordinate would require further intervention.
+
+## 3. A known state space: Bayesian filtering in Transformers
+
+The next research program supplies an explicit state space for representational analysis. In an HMM experiment, researchers know the data-generating process and can calculate an optimal observer's belief after every observed prefix. This provides a reference for asking what a neural network represents [@shai2024transformers].
+
+### Residual streams and belief states
+
+A Transformer's *residual stream* is the hidden vector carried through successive processing blocks at each token position. Attention integrates information across allowed positions; the feedforward network transforms information at each position. Their outputs update the residual stream through addition. The following schematic shows a pre-normalized block; normalization placement varies across architectures.
+
+```{mermaid}
+%%| label: fig-residual-stream
+%%| fig-cap: "A schematic residual-stream update at token position t. Causal attention accesses positions up to t; residual connections add module outputs to the current representation."
+flowchart TB
+    H["Residual state at position t"] --> N1["Normalization"]
+    N1 --> A["Causal self-attention: positions up to t"]
+    H --> ADD1["Add attention output"]
+    A --> ADD1
+    ADD1 --> N2["Normalization"]
+    N2 --> M["Position-wise feedforward network"]
+    ADD1 --> ADD2["Add feedforward output"]
+    M --> ADD2
+    ADD2 --> NEXT["Residual state for the next block"]
+    NEXT -. "After the final block" .-> OUT["Final normalization, vocabulary logits, softmax"]
+```
+
+This shared vector space can be examined with probes at different depths. Additive updates make such analysis convenient, while linear decodability remains an empirical question.
+
+For an edge-emitting HMM, a token-labeled matrix specifies the probability of emitting a symbol and moving between hidden states:
+
+$$
+T^{(x)}_{ij}=P(X_t=x,S_{t+1}=j\mid S_t=i).
+$$
+
+Given a belief row vector $\eta_i=P(S_t=i\mid x_{<t})$, observing $x$ produces
+
+$$
+\eta'=\frac{\eta T^{(x)}}{\eta T^{(x)}\mathbf 1}.
+$$
+
+This is Bayesian filtering in vector form:
+
+| Component | Probabilistic meaning | Role in the update |
+|---|---|---|
+| $\eta$ | Distribution over the state before the next emission | Current belief |
+| $T^{(x)}$ | Joint emission–transition probabilities | Known generative rule |
+| $(\eta T^{(x)})_j$ | $P(X_t=x,S_{t+1}=j\mid x_{<t})$ | Unnormalized posterior component |
+| $\eta T^{(x)}\mathbf 1$ | $P(X_t=x\mid x_{<t})$ | Evidence and predicted probability of symbol $x$ |
+| $\eta'$ | $P(S_{t+1}\mid x_{\leq t})$ | Updated belief |
+
+The *mixed-state presentation* (MSP) treats reachable belief distributions as states, linked by these observation-conditioned updates. For three hidden states, beliefs lie on a two-dimensional probability simplex, drawable as a triangle. Their arrangement is the belief-state geometry. Constructing this reference assumes the HMM is known to the analyst; testing a Transformer asks whether analogous information is recoverable from its activations.
+
+### Geometry learned through next-token prediction
+
+@shai2024transformers trained small, four-layer Transformers on HMM-generated symbol sequences. Training supplied next-token targets, while belief labels were reserved for subsequent analysis of frozen activations. An affine probe then estimated
+
+$$
+\widehat\eta=Wa+c.
+$$
+
+In the three-state Mess3 process, the reachable beliefs form a nontrivial fractal pattern. Projections of the trained model's residual activations closely recovered this geometry. The correspondence strengthened during training and persisted on held-out examples. Shuffling belief labels preserved the target point cloud but disrupted its pairing with activations; the resulting predictions clustered near the center. These controls support input-specific decodability rather than visual resemblance alone.
+
+Mess3 leaves an important ambiguity: its beliefs are linearly recoverable from next-token probabilities (NTPs). The Random–Random–XOR process addresses this by including distinct beliefs with the same immediate prediction but different longer-future distributions. Here, decoded representation distances tracked belief distances more closely than next-token probability distances. Concatenating same-position activations across layers also recovered belief geometry more accurately than probing any individual layer.
+
+The findings support linearly accessible predictive structure distributed across the tested network. They do not establish that the Transformer explicitly stores the HMM matrices or executes the filtering equation internally. Both the learned algorithm and the causal contribution of the decoded information require further evidence.
+
+## 4. In-context geometry and activation interventions
+
+@balcells2026belief extended the analysis to six pretrained open-weight LLMs. Each received 20,000-symbol sequences from 40 HMMs across four families: Mess3, Arch, Wing, and Strata. The input was simply space-separated letters, such as ` F Q V F Q ...`, with tokenization checked against the HMM alphabet. Model weights remained fixed: adaptation to the sequence took place through in-context learning (ICL).
+
+### Prediction and representation are evaluated separately
+
+At position $t$, the model's output distribution predicts the next token conditional on the supplied prefix. Causal masking permits this evaluation within the supplied sequence: later input tokens are unavailable to that position. Prediction quality is measured by
+
+$$
+D_{\mathrm{KL}}\!\left(
+p_{\mathrm{HMM}}(\cdot\mid x_{1:t})
+\;\|\;
+p_{\mathrm{LLM}}(\cdot\mid x_{1:t})
+\right).
+$$
+
+The HMM distribution assigns zero probability to vocabulary items outside its alphabet. Consequently, this metric penalizes both incorrect relative probabilities within the alphabet and probability mass assigned elsewhere.
+
+Prediction improved with context and typically plateaued after several thousand symbols. The researchers compared this performance with *order-$k$ approximations*: ideal predictors that know the HMM but use only the last $k$ observations, starting their filtering calculation from the stationary prior. Matching a model's KL to one of these baselines provides a performance reference, rather than an estimate of its actual memory span or algorithm.
+
+For representational analysis, probes were fitted to activations from the final 5,000 positions, separately by layer and sequence. Several controls addressed different explanations for high decoding scores:
+
+- Shuffled and random belief targets tested whether the regression could reproduce unrelated targets.
+- Short-range sequence controls tested decoding on inputs generated by zero- and first-order approximations.
+- Regressions from ground-truth NTP or log-NTP to beliefs measured how much those candidate representations could explain through a linear readout.
+- Contiguous splits and held-out sequences tested generalization beyond interleaved positions within one trajectory.
+
+For processes such as Wing, activation-based probes recovered beliefs better than the NTP-based reference regressions. Mess3 again served as a contrast because its NTP already permits linear belief recovery. These comparisons constrain particular alternatives; they do not exclude every correlated representation from which a probe might reconstruct beliefs.
+
+Tuned lenses provided another readout comparison. Each lens learns a layer-specific affine transformation before applying the model's output machinery. The appendix distinguishes lenses supervised on HMM probabilities from canonical lenses trained to match the LLM's own final distribution. Intermediate readouts could be closer to HMM probabilities than the original output. This supports a distinction between accessible predictive information and final readout; the suggestion that late computation introduces mismatched pretraining priors remains an interpretation.
+
+### Does changing the representation change prediction?
+
+The researchers also learned an affine embedding $\operatorname{emb}_{\ell}$ from belief coordinates into activation space. Two interventions used it:
+
+$$
+\begin{aligned}
+\text{Steering:}\quad
+h'&=h+\operatorname{emb}_{\ell}(\eta_{\mathrm{target}})
+-\operatorname{emb}_{\ell}(\eta_{\mathrm{original}}),\\
+\text{Patching:}\quad
+h'&=\operatorname{emb}_{\ell}(\eta_{\mathrm{target}}).
+\end{aligned}
+$$
+
+Targets came from an alternative continuation of the same prefix or from a sequence with a different prefix. These conditions test whether predictions follow the inserted belief-related activation despite the original input remaining in place. Random-belief interventions provide a comparison for nonspecific perturbation.
+
+In effective intervention layers, subsequent activations became more decodable as the target log-NTP, and final predictions shifted toward the target-implied distribution. Early interventions were less persistent, with patterns the authors interpret as self-repair. Effects varied across models, particularly for the Gemma family.
+
+A further control changes belief along a direction satisfying $\delta M=0$, where $p=\eta M$ maps beliefs to NTP. Such a change leaves the theoretical immediate prediction unchanged. Its persistence across later layers provides evidence about information beyond current NTP, but does not yet demonstrate effects on predictions at subsequent token positions.
+
+The study deliberately selected relatively slow-mixing, low-entropy HMMs with distinctive belief geometry. Some alternative parameter settings failed to separate full-HMM decoding from short-range controls. Its conclusions therefore concern specific tractable environments and measured interventions, with broader generalization remaining open.
+
+## 5. What changes across the four studies?
+
+The studies sharpen the distinction between an observed response, a learned readout, and an intervention on the original network.
+
+| Study | Main reference for evaluation | Evidence obtained | Remaining question |
+|---|---|---|---|
+| @zhu2024incoherent | Probability identities and repeated judgments | Structured behavioral incoherence compatible with multiple accounts | Which computational process produces the pattern? |
+| @zhu2025recovering | Complement symmetry and known dice probabilities | A constrained embedding readout improves coherence | Does the original model use the recovered coordinate? |
+| @shai2024transformers | Exact HMM beliefs | Linear probes recover belief geometry, including distinctions beyond immediate prediction | How does that information participate in computation? |
+| @balcells2026belief | HMM beliefs, predictive baselines, and intervention targets | Belief-related activation edits influence downstream representations and predictions | How general are these effects, especially beyond the immediate next token? |
+
+One recurring observation is a gap between information available to an external readout and the model's ordinary response. Its form differs across tasks: improved complement coherence in dice judgments, richer state distinctions in RRXOR, and improved intermediate prediction readouts in HMM contexts. These findings motivate examining representation and readout separately, without establishing a shared cause for their differences.
+
+The four papers also illustrate the value of specifying a candidate state space before probing it. Complement relations and HMM posteriors give concrete targets and controls. Extending those targets to less structured psychological tasks is a substantive modeling problem. A subsequent reading of normative consistency tests, including the martingale approach of @falck2024martingale, can examine a complementary question: when do sequential predictions satisfy the requirements of a Bayesian learning system?
+
+## Closing Reflections
+
+Together, these four studies offer complementary perspectives on probabilistic behavior and internal representations in Transformers, including recent pretrained LLMs. The evidence does not establish that these models generally implement Bayesian inference, but a Bayesian perspective provides a useful framework for investigating how they represent uncertainty and use contextual evidence. This is particularly relevant to understanding the computations that support in-context learning.
+
+Comparisons between LLMs and humans may also help refine hypotheses about human cognition. The distinction between internal representations and reported responses, for example, raises questions about whether similar judgment patterns arise through similar computational processes.
+
+A further takeaway concerns the methods used to study high-dimensional embeddings and residual streams. Probes and constrained readouts connect candidate cognitive variables to model activations, while interventions test the effects of changing those activations. Attention-head analyses could complement these approaches by examining how information is routed between token positions. Applied to other cognitive functions, these methods offer a way to connect behavioral observations with explicitly defined representational targets and tests of their role in computation.
+
+## References
+
+::: {#refs}
+:::

@@ -3,7 +3,27 @@ title: "Representations & Probing"
 subtitle: "Connecting model internals with behavioral patterns and human cognitive representations."
 ---
 
-<span class="status-badge status-planned">Planned</span>
+<span class="status-badge status-progress">In Progress</span>
+
+## From decodability to computational role
+
+A probe is a learned readout from model activations to a specified target. Its interpretation depends on the target, the training signal, and its performance on held-out data. For example, a known hidden Markov model supplies an optimal belief distribution for every observed prefix, allowing researchers to test whether those beliefs are linearly recoverable from a Transformer's residual stream [@shai2024transformers].
+
+Three questions organize this analysis:
+
+1. **What information is accessible?** Specify the activation layer and token position, the target variable, and the readout's capacity. Report the supervision supplied to the readout separately from the LLM's training objective.
+2. **What else could explain the decoding result?** Compare with shuffled targets and relevant alternative variables. In HMM tasks, next-token probabilities can sometimes explain belief decodability. Temporal and held-out-sequence splits help assess generalization when adjacent positions are correlated [@balcells2026belief].
+3. **What happens when the activations change?** Intervene on a specified representation and measure both downstream activations and predictions. Report which positions and layers were modified, how targets were constructed, and what matched controls were used.
+
+### Readout structure and model computation
+
+Constraints supplied to a readout are part of the explanation of its performance. A VAE trained on complementary event pairs can produce more coherent probability estimates, but this result alone does not show that the original LLM uses the learned coordinate [@zhu2025recovering]. Similarly, a tuned lens supervised on ground-truth predictions has a different evidential role from one trained to reproduce the model's own output.
+
+### Scope of intervention evidence
+
+Belief-related activation edits can influence prediction, while still changing several correlated quantities at once. If next-token probabilities satisfy $p=\eta M$, a change to $\eta$ can change both beliefs and immediate predictions. Directions satisfying $\delta M=0$ isolate a belief component invisible to current NTP. Persistence of such a perturbation across layers and its effect on predictions at later token positions are distinct empirical questions [@balcells2026belief].
+
+**Worked example:** [Probabilistic Representations in LLMs](../../blog/2026-12-29-probabilistic-representations-in-llms/index.qmd) follows behavioral tests, constrained readouts, linear probing, and activation interventions across four studies.
 
 ## Core Questions
 
@@ -18,4 +38,4 @@ subtitle: "Connecting model internals with behavioral patterns and human cogniti
 3. Probing, causal interventions, and interpretability fundamentals
 4. Linking internal representations to behavioral signatures
 
-*This chapter will be populated as representation-level studies are reviewed and reproduced.*
+The sections above provide an initial methodological synthesis. Embedding extraction, RSA, and multimodal applications will be developed through subsequent study cycles.

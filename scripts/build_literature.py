@@ -54,7 +54,16 @@ def build_listing_items(
         year = int(year_raw) if year_raw.isdigit() else year_raw
         author = format_authors_short(str(bib.get("author", "")))
         venue = clean_bib_text(
-            str(bib.get("journal") or bib.get("booktitle") or bib.get("publisher") or "")
+            str(
+                bib.get("journal")
+                or bib.get("booktitle")
+                or bib.get("publisher")
+                or (
+                    f"{bib['archiveprefix']} preprint ({bib['eprint']})"
+                    if bib.get("archiveprefix") and bib.get("eprint")
+                    else ""
+                )
+            )
         )
         url = extract_paper_url(bib)
 
@@ -151,6 +160,11 @@ No papers have been added yet. Once entries are added to `bibliography/reference
         lines.append(f"- **Methodological lesson:** {item['method_lesson']}")
         if paper.get("critique"):
             lines.append(f"- **Critique / caveats:** {paper['critique'].strip()}")
+        if paper.get("related_pages"):
+            related_links = ", ".join(
+                f"[{path}](../{path})" for path in paper["related_pages"]
+            )
+            lines.append(f"- **Related reading:** {related_links}")
         detail_blocks.append("\n".join(lines))
 
     details_md = "\n\n".join(detail_blocks)

@@ -29,6 +29,12 @@ A living, searchable database of papers annotated by LLM role, research domain, 
 
 :::
 
+## Latest Study
+
+**[Probabilistic Representations in LLMs: From Verbal Judgments and Latent Readouts to Residual-Stream Geometry](blog/2026-12-29-probabilistic-representations-in-llms/index.qmd)** · December 29, 2026
+
+Four studies examine what probability reports, constrained embedding readouts, belief-state probes, and activation interventions reveal about probabilistic computation.
+
 ## Study Roadmap
 
 | Track | Module | Status |
@@ -37,11 +43,11 @@ A living, searchable database of papers annotated by LLM role, research domain, 
 | **Foundations** | [Validity & Methodological Pitfalls](handbook/foundations/validity-and-pitfalls.qmd) | <span class="status-badge status-planned">Planned</span> |
 | **Methods & Tooling** | [Prompting & Structured Coding](handbook/methods/prompting-and-coding.qmd) | <span class="status-badge status-planned">Planned</span> |
 | **Methods & Tooling** | [Behavioral Evaluation, Psychometrics & Cognitive Benchmarks](handbook/methods/behavioral-eval-and-psychometrics.qmd) | <span class="status-badge status-planned">Planned</span> |
-| **Methods & Tooling** | [Representations & Probing](handbook/methods/representations-and-probing.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Methods & Tooling** | [Representations & Probing](handbook/methods/representations-and-probing.qmd) | <span class="status-badge status-progress">In Progress</span> |
 | **Methods & Tooling** | [AI Agents & Simulation](handbook/methods/agents-and-simulation.qmd) | <span class="status-badge status-planned">Planned</span> |
 | **Methods & Tooling** | [Statistics & Reproducibility](handbook/methods/stats-and-reproducibility.qmd) | <span class="status-badge status-planned">Planned</span> |
 | **Domains** | [Language & Vision](handbook/domains/language-vision.qmd) | <span class="status-badge status-planned">Planned</span> |
-| **Domains** | [Decision-Making & Judgment](handbook/domains/decision-making.qmd) | <span class="status-badge status-planned">Planned</span> |
+| **Domains** | [Decision-Making & Judgment](handbook/domains/decision-making.qmd) | <span class="status-badge status-progress">In Progress</span> |
 | **Domains** | [Social Cognition & Interaction](handbook/domains/social-cognition.qmd) | <span class="status-badge status-planned">Planned</span> |
 | **Domains** | [Planning, Problem Solving & Gaming](handbook/domains/planning-gaming.qmd) | <span class="status-badge status-planned">Planned</span> |
 

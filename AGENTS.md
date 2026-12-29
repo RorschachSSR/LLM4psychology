@@ -28,6 +28,17 @@ This file defines repository-specific architecture, writing standards, and human
 - **`literature/`** — Generated Quarto listing pages and data (`_generated/papers_listing.yaml` and `index.qmd`) built by `scripts/build_literature.py`. Do not edit generated artifacts manually.
 - **`labs/`** — Standalone reproducible experiments, helper modules, and notebooks. Default to **Python managed with `uv`**. Use R only in isolated sub-scripts when specialized statistical modeling (e.g., `lme4`/`brms`) is clearly better suited than Python.
 - **`drafts/`** — Outlines, scratchpads, and unpublished blog drafts (excluded from Quarto rendering).
+- **`tmp/pdfs/`** — Git-ignored temporary local directory for storing downloaded paper PDFs during active reading and writing cycles (cleaned up between topics; PDFs are not permanently tracked in the repository).
+
+## Study-First & Weekly Blog Workflow
+
+- **Weekly study cadence:** Focus each study cycle on one tightly scoped topic with **3–4 core papers** rather than broad high-level surveys.
+- **Study first:** Download target papers into `tmp/pdfs/` and complete a guided deep read and critical discussion before outlining or drafting.
+- **4-stage collaborative writing pipeline:**
+  1. **Brief & Outline** — Align on the focal question, scope, section flow, and Python figures/code demos.
+  2. **Draft (`drafts/`)** — Assistant generates the English `.qmd` draft (including verified citations and reproducible Python visualization code) while leaving the **Closing Reflections** section open (with brief prompts) for the user to author directly.
+  3. **Active Revision & Editorial Polish** — User reviews facts/logic, annotates edits, and writes the **Closing Reflections** in English; assistant switches to **Academic Editor** mode to provide sentence-level polish and concise style explanations.
+  4. **Supervisor Review & Publish** — Audit citations, numbers, formulas, and claim scope; move into `blog/YYYY-MM-DD-<slug>/index.qmd`, update `bibliography/papers.yaml` (`status: blogged`), distill durable takeaways into `handbook/`, and validate.
 
 ## Assistant Collaboration Modes
 
@@ -45,6 +56,7 @@ Switch explicitly or fluidly across four roles as requested:
 
 - **Verify before citing:** Never fabricate papers, DOIs, authors, venues, or experimental metrics. Verify metadata against primary sources before adding entries to `inbox.bib` or `papers.yaml`.
 - **Distinguish observation from mechanism:** When comparing humans and (M)LLMs, state clearly what is measured behaviorally versus what is inferred representationally or mechanistically.
+- **Voice & perspective:** Write blog posts and handbook chapters in an **objective, analytical third-person voice** (avoiding first-person singular `"I"`). Keep prose lively, critical, and insight-driven — summarizing both the studies and the analytical takeaways cleanly without sounding like a dry encyclopedia entry or overclaiming a grand narrative.
 - **Affirmative, clear prose:** Explain what concepts, methods, and findings are and when they apply; avoid inflated marketing language or defensive boilerplate.
 - **Reproducible code:** Use `uv` for Python dependencies. Keep `execute: freeze: auto` in `_quarto.yml` so rendered API-dependent or expensive experiments remain reproducible and deterministic in CI.
 

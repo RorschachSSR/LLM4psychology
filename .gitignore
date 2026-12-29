@@ -23,6 +23,9 @@ __pycache__/
 .env
 .env.local
 
+# Temporary local study workspace (e.g., downloaded paper PDFs, never tracked)
+/tmp/
+
 # OS & editor files
 .DS_Store
 Thumbs.db

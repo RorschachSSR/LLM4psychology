@@ -2,4 +2,76 @@
 # Each entry's `id` must match an exact BibTeX citation key in
 # bibliography/references.bib or bibliography/inbox.bib.
 # Validate with: uv run python scripts/validate_literature.py
-papers: []
+papers:
+  - id: zhu2024incoherent
+    roles: [subject, cognitive-model]
+    domains: [decision-making]
+    subtopics: [probability-judgments, probability-distortion, coherence, bayesian-sampler, behavioral-eval]
+    modality: text
+    status: blogged
+    added: 2026-12-15
+    paradigm: "Eight probabilistic-identity checks on 24 weather and political event pairs across GPT-4, GPT-3.5-turbo, and LLaMA-2 (7B, 70B), with repeated judgments at temperature 1"
+    core_takeaway: "The tested LLMs show structured probability-identity deviations and inverted-U mean–variance relationships resembling patterns reported in human judgments. These behavioral signatures are compatible with multiple computational accounts."
+    method_lesson: "Use coherence identities and repeated elicitation to characterize systematic judgment patterns, then test competing mechanisms separately."
+    critique: "The authors acknowledge that the responses do not qualitatively distinguish PT+N from the Bayesian Sampler. Five repetitions limit variance estimation; theoretical links to Bayesian inference rely on additional assumptions. Figures also include temperature 0.5, which is not described in the methods text."
+    related_pages:
+      - blog/2026-12-29-probabilistic-representations-in-llms/index.qmd
+      - handbook/domains/decision-making.qmd
+
+  - id: zhu2025recovering
+    roles: [cognitive-model, methodology]
+    domains: [decision-making, general]
+    subtopics: [probability-judgments, embeddings, representation-analysis, axiomatic-constraints, vae]
+    modality: text
+    status: blogged
+    added: 2026-12-15
+    paradigm: "Two-step beta-VAE on final-layer, last-token embeddings of Gemma-2-9b-instruct, using 1,728 training and 480 held-out complementary dice-event pairs; additional analysis on Llama-3.1-8b-instruct"
+    core_takeaway: "A complement-constrained embedding readout improves Gemma test-set coherence (mean incoherence 0.1366 to 0.0383) without numerical probability labels. Test MSE does not significantly improve over separately elicited verbal judgments."
+    method_lesson: "Distinguish structure available to a trained readout from computation performed by the original LLM; document paired-event constraints as part of the learning setup."
+    critique: "The preprint tests structured dice events and complement symmetry. Neither the correlation with verbal judgments nor improved coherence establishes a causal probability representation. The latent-to-probability scale needs justification; activation editing is left for future work."
+    related_pages:
+      - blog/2026-12-29-probabilistic-representations-in-llms/index.qmd
+      - handbook/methods/representations-and-probing.qmd
+      - handbook/domains/decision-making.qmd
+
+  - id: shai2024transformers
+    roles: [cognitive-model, methodology]
+    domains: [decision-making, general]
+    subtopics: [bayesian-inference, belief-state-geometry, residual-stream, linear-probing, hmm]
+    modality: text
+    status: blogged
+    added: 2026-12-15
+    paradigm: "Small 4-layer transformers (d_resid=64) trained from scratch via SGD on synthetic edge-emitting HMM sequences (3-state fractal Mess3 and 5-state next-token-degenerate RRXOR) and probed with OLS linear regression"
+    core_takeaway: "Linear probes recover HMM belief-state geometry from small Transformers trained on next-token prediction. In RRXOR, concatenating activations across layers improves recovery of distinctions that immediate next-token probabilities alone do not explain."
+    method_lesson: "Use known generative processes to define probe targets, and combine held-out evaluation, shuffled labels, and next-token degeneracies to test specific alternative explanations."
+    critique: "The experiments use small specialized models and low-dimensional HMMs. Decodability establishes neither implementation of the filtering algorithm nor causal use; extension to natural language remains open."
+    related_pages:
+      - blog/2026-12-29-probabilistic-representations-in-llms/index.qmd
+      - handbook/methods/representations-and-probing.qmd
+
+  - id: balcells2026belief
+    roles: [subject, cognitive-model, methodology]
+    domains: [decision-making, general]
+    subtopics: [in-context-learning, bayesian-inference, belief-state-geometry, linear-probing, activation-patching, steering, tuned-lens]
+    modality: text
+    status: blogged
+    added: 2026-12-15
+    paradigm: "Six open-weight LLMs (Qwen3.5-9B/4B, Llama-3.1-8B/3.2-3B, Gemma-4-E4B/E2B) fed bare 20,000-token sequences from 40 HMMs (Mess3, Arch, Wing, Strata), analyzed post-convergence (t >= 15,000) via k-HMM baselines, linear probes, canonical tuned lens, and causal subspace patching/steering"
+    core_takeaway: "Beliefs are linearly decodable from pretrained LLM activations on selected HMM sequences. Targeted belief-related activation edits shift downstream log-NTP readouts and output predictions in effective layers, with variation across models."
+    method_lesson: "Pair predictive baselines with probe controls, alternative data splits, and activation interventions. Keep ground-truth-supervised lenses distinct from lenses trained on the model's own outputs."
+    critique: "The selected HMMs are relatively slow-mixing and low-entropy; some additional parameter settings show no decoding advantage over short-range sequence controls. Interventions may also change current NTP information. NTP-preserving edits have not established causal effects on predictions at later token positions."
+    related_pages:
+      - blog/2026-12-29-probabilistic-representations-in-llms/index.qmd
+      - handbook/methods/representations-and-probing.qmd
+
+  - id: falck2024martingale
+    roles: [subject, methodology]
+    domains: [decision-making, general]
+    subtopics: [in-context-learning, bayesian-inference, martingale-property, uncertainty-quantification, normative-testing]
+    modality: text
+    status: to-read
+    added: 2026-12-15
+    paradigm: "Autoregressive rollout diagnostics testing the martingale property and epistemic-uncertainty scaling on synthetic Bernoulli, Gaussian, and clinical-vignette ICL tasks across Llama-2, Mistral, and GPT-3/3.5/4"
+    core_takeaway: "Derives martingale diagnostics for Bayesian prediction under exchangeable data and reports violations in the tested LLMs on synthetic in-context learning tasks."
+    method_lesson: "Provides black-box normative diagnostics (autoregressive self-rollout drift and uncertainty scaling) that falsify strict Bayesian claims without needing access to an unknown prior."
+    critique: "Full guided reading is deferred. The tests concern normative predictive consistency on specific synthetic tasks; their findings leave room for task-dependent approximate probabilistic representations."
