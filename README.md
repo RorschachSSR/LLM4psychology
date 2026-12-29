@@ -45,19 +45,62 @@ uv run pytest -q
 
 ### Previewing the Quarto site
 
-Install [Quarto](https://quarto.org/docs/get-started/) on your workstation, then run:
+Install the [Quarto CLI](https://quarto.org/docs/get-started/) on the machine that runs this repository, then use the project's Python environment:
 
 ```bash
-quarto preview
+uv run quarto check jupyter
+uv run quarto preview
 ```
 
 To build the static site locally into `_site/`:
 
 ```bash
-quarto render
+uv run quarto render
 ```
 
-> **Reproducible execution:** `_quarto.yml` sets `execute: freeze: auto`. Computations (such as LLM API calls or simulation scripts) are cached in `_freeze/` so CI builds stay deterministic and cost-free.
+### Manual Quarto installation in Docker
+
+Download the archive matching the **container's** operating system and architecture from the [official Quarto releases](https://github.com/quarto-dev/quarto-cli/releases). The current workspace runs Ubuntu on x86-64, so it uses `quarto-1.11.10-linux-amd64.tar.gz`. A host browser can download this Linux archive regardless of the host's operating system.
+
+**On the Docker host**, find the running container and copy the archive into it. Replace the container name and host file path below with the actual values:
+
+```bash
+docker ps --format 'table {{.Names}}\t{{.Image}}'
+CONTAINER="your-container-name"
+docker cp /host/path/quarto-1.11.10-linux-amd64.tar.gz "$CONTAINER:/tmp/opencode/quarto.tar.gz"
+docker exec -it --user 1001:1001 "$CONTAINER" bash
+```
+
+The UID/GID above match the current workspace user; use the configured workspace UID/GID in other deployments. **Inside the container**, install into the repository's ignored `.tools/` directory on the persistent workspace mount:
+
+```bash
+cd /home/bun/workspace/projects/LLM4psychology
+INSTALL_DIR="$PWD/.tools/quarto-1.11.10"
+mkdir -p "$INSTALL_DIR"
+tar -xzf /tmp/opencode/quarto.tar.gz --strip-components=1 -C "$INSTALL_DIR"
+export PATH="$INSTALL_DIR/bin:$PATH"
+quarto --version
+
+uv sync --frozen --group dev
+uv run quarto check jupyter
+uv run quarto render
+```
+
+The current deployment bind-mounts `/home/bun/workspace`; installation files therefore survive container recreation as long as that mount is retained. In each new container shell, add the installation to `PATH`:
+
+```bash
+export PATH="/home/bun/workspace/projects/LLM4psychology/.tools/quarto-1.11.10/bin:$PATH"
+```
+
+For browser preview with the current Compose configuration's host networking, run inside the container:
+
+```bash
+uv run quarto preview --host 127.0.0.1 --port 4200 --no-browser
+```
+
+Open `http://localhost:4200` on the Docker host. For a remote Docker host, forward port 4200 over SSH. Deployments using bridge networking instead require a published port and a preview server listening on `0.0.0.0` inside the container.
+
+> **Reproducible execution:** `_quarto.yml` sets `execute: freeze: auto`. Project renders reuse frozen results for unchanged source documents. Commit the required `_freeze/` outputs alongside articles with computations; changed or unfrozen documents may execute again.
 
 ## Cross-Device Zotero Workflow
 
@@ -67,7 +110,9 @@ quarto render
 
 ## Publishing Policy
 
-CI automatically validates the Python tooling, literature schema, and Quarto render on every push and pull request. Public deployment to GitHub Pages (`https://rorschachssr.github.io/LLM4psychology/`) is triggered explicitly via the **Publish Site** GitHub Actions workflow (`workflow_dispatch`) once ready for the first release.
+Before pushing a publication update, run the validation commands above and complete `uv run quarto render` locally. Inspect the article in a browser using `uv run quarto preview`, checking citations, equations, tables, Mermaid diagrams, and navigation. Resolve local rendering issues before uploading.
+
+CI repeats validation and rendering on pushes and pull requests to `main`. After CI passes, trigger **Publish Site** in GitHub Actions (`workflow_dispatch`) to deploy to `https://rorschachssr.github.io/LLM4psychology/`.
 
 ## License
 

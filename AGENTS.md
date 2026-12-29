@@ -39,6 +39,8 @@ This file defines repository-specific architecture, writing standards, and human
   2. **Draft (`drafts/`)** — Assistant generates the English `.qmd` draft (including verified citations and reproducible Python visualization code) while leaving the **Closing Reflections** section open (with brief prompts) for the user to author directly.
   3. **Active Revision & Editorial Polish** — User reviews facts/logic, annotates edits, and writes the **Closing Reflections** in English; assistant switches to **Academic Editor** mode to provide sentence-level polish and concise style explanations.
   4. **Supervisor Review & Publish** — Audit citations, numbers, formulas, and claim scope; move into `blog/YYYY-MM-DD-<slug>/index.qmd`, update `bibliography/papers.yaml` (`status: blogged`), distill durable takeaways into `handbook/`, and validate.
+- **Local preview before upload:** Before pushing a publication update, complete a successful local `uv run quarto render` and inspect the rendered article in a browser, including citations, equations, tables, diagrams, and navigation. Resolve rendering or installation blockers locally before uploading. GitHub CI provides an additional verification step after the local check.
+- **Container-local Quarto:** The manual installation location is `.tools/quarto-1.11.10/` on the persistent project workspace mount. When present, prepend its `bin/` directory to `PATH` before invoking Quarto. Installation and preview commands run inside the container; host downloads are transferred with `docker cp` or a bind mount. See `README.md` for the host/container steps.
 
 ## Assistant Collaboration Modes
 

@@ -9,6 +9,9 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 
+# Project-local tool installations on the persistent workspace mount
+/.tools/
+
 # Quarto build artifacts (keep _freeze/ tracked for reproducible rendering)
 /_site/
 /.quarto/
@@ -33,3 +36,5 @@ Thumbs.db
 *.swo
 .vscode/
 .idea/
+
+**/*.quarto_ipynb
